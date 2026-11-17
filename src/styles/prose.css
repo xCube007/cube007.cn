@@ -222,6 +222,16 @@
   background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
 }
 
+/* 插图:跟着正文宽度缩放,描边压到最弱,不跟霓虹抢注意力 */
+.note__body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--sp-6) auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
 .note__body table {
   width: 100%;
   border-collapse: collapse;
