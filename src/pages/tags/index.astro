@@ -15,25 +15,31 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
 ---
 
 <BaseLayout title="标签" description="按标签浏览所有笔记。">
-  <section class="page-head">
-    <a href="/" class="back-link">← cd ~/notes</a>
-    <p class="eyebrow">Tags</p>
-    <h1 class="page-title"><span class="flow-text">标签</span></h1>
-    <p class="page-sub">共 {tags.length} 个标签,{notes.length} 篇笔记。</p>
-  </section>
+  <div class="tags-page">
+    <section class="page-head">
+      <a href="/" class="back-link">← 返回笔记列表</a>
+      <div class="b1-mask"><p class="eyebrow b1-reveal" style="--d: 0ms">Tags</p></div>
+      <div class="b1-mask"><h1 class="page-title b1-reveal" style="--d: 60ms">标签</h1></div>
+      <div class="b1-mask"><p class="page-sub b1-reveal" style="--d: 120ms">共 {tags.length} 个标签，{notes.length} 篇笔记。</p></div>
+    </section>
 
-  <ul class="tag-list">
-    {
-      tags.map(([tag, count]) => (
-        <li class="reveal">
-          <TagChip name={tag} count={count} href={`/tags/${tag}/`} />
-        </li>
-      ))
-    }
-  </ul>
+    <ul class="tag-list b1-reveal" style="--d: 170ms">
+      {
+        tags.map(([tag, count]) => (
+          <li>
+            <TagChip name={tag} count={count} href={`/tags/${tag}/`} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </BaseLayout>
 
 <style>
+  .tags-page {
+    max-width: var(--content-w);
+    margin: 0 auto;
+  }
   .tag-list {
     list-style: none;
     display: flex;

@@ -30,8 +30,8 @@
          ==================================================================== */
       :root:root[data-theme='dark'],
       :root:root:not([data-theme]) {
-        /* 整套中性色和强调色都由这个色相推导,先把基调掰到站点的冷蓝 */
-        --sui-base-hue: 228;
+        /* 暖调色相,对齐站点 Warm Editorial 配色 */
+        --sui-base-hue: 35;
 
         --sui-primary-background-color: var(--bg-0);
         --sui-secondary-background-color: var(--bg-1);
@@ -99,12 +99,7 @@
 
       /* 登录页只有一个 h1,就是 config.yml 里的 app_title */
       html[data-cms-view='entrance'] h1 {
-        background: var(--flow);
-        background-size: 200% auto;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        animation: flow-text 6s ease infinite;
+        color: var(--accent);
       }
 
       @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 /* ============================================================================
    cube007.cn 设计 token —— 全站唯一定义点
-   颜色 / 字号 / 间距都在这里。组件只引用 var(--xxx),不内联写死。
+   颜色 / 字号 / 间距 / 动效曲线都在这里。组件只引用 var(--xxx),不内联写死。
 
    这个文件有两个消费方:
      1. src/styles/global.css(@import,由 Astro 打包进前台页面)
@@ -10,75 +10,53 @@
    ========================================================================== */
 
 :root {
-  /* ---- 色板:蓝黑基底 ---- */
-  --bg-0: #05060a;          /* 最底层背景 */
-  --bg-1: #0b0d14;          /* 卡片/分块背景 */
-  --bg-2: #121522;          /* 输入框/代码块背景 */
-  --border: #1c2133;        /* 描边 */
-  --border-strong: #2b3250; /* hover / 强调描边 */
+  /* ---- 色板:Warm Editorial 暖调深炭基底 ---- */
+  --bg-0: #131210;          /* 最底层背景 */
+  --bg-1: #1a1916;          /* 卡片/分块背景 */
+  --bg-2: #22201c;          /* 输入框/代码块顶栏背景 */
+  --border: #2c2924;        /* 描边 */
+  --border-strong: #443e35; /* hover / 强调描边 */
 
   /* ---- 文字色阶 ---- */
-  --text-0: #eef1fa;        /* 主文字,高对比 */
-  --text-1: #b2b9cf;        /* 次级文字 */
-  --text-2: #737c99;        /* 弱化文字/占位 */
+  --text-0: #edeae2;        /* 主文字,柔和暖白 */
+  --text-1: #aba598;        /* 次级文字 */
+  --text-2: #767065;        /* 弱化文字/占位 */
 
-  /* ---- 霓虹三色 ---- */
-  --accent: #22d3ee;        /* 电光青,主色 */
-  --accent-2: #818cf8;      /* 靛紫 */
-  --accent-3: #e879f9;      /* 品红 */
+  /* ---- 强调色:克制暖金 + 赤陶 ---- */
+  --accent: #e0a458;        /* 琥珀金,主强调色 */
+  --accent-2: #c98a63;      /* 赤陶棕,次级标识/键值 */
+  --accent-3: #d9b97e;      /* 浅香槟金,辅助高亮 */
 
   /* ---- 状态色 ---- */
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --err: #f87171;
+  --ok: #7ec868;
+  --warn: #e5b84b;
+  --err: #e06c65;
 
   /* ---- 文本对比高亮(左/右两色,无新旧语义) ---- */
-  --diff-left: color-mix(in srgb, var(--err) 35%, transparent);
-  --diff-right: color-mix(in srgb, var(--ok) 32%, transparent);
+  --diff-left: color-mix(in srgb, var(--err) 28%, transparent);
+  --diff-right: color-mix(in srgb, var(--ok) 25%, transparent);
 
-  /* ---- 流光:标题、描边、按钮、进度条 ---- */
-  --flow: linear-gradient(
-    100deg,
-    var(--accent) 0%,
-    var(--accent-2) 50%,
-    var(--accent-3) 100%
-  );
-  /* 旋转描边用,角度由 --angle 驱动 */
-  --flow-conic: conic-gradient(
-    from var(--angle),
-    var(--accent),
-    var(--accent-2),
-    var(--accent-3),
-    var(--accent-2),
-    var(--accent)
-  );
-  --neon-glow: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent),
-    0 0 64px color-mix(in srgb, var(--accent-2) 20%, transparent);
+  /* ---- 保留兼容 token 名,改用克制暖金 ---- */
+  --flow: linear-gradient(110deg, var(--text-0) 0%, var(--accent) 60%, var(--accent-2) 100%);
+  --flow-conic: conic-gradient(from 0deg, var(--border-strong), var(--accent), var(--border-strong));
+  --neon-glow: 0 12px 32px rgba(0, 0, 0, 0.35);
 
-  /* ---- 页面光晕:前台与后台登录页共用 ---- */
+  /* ---- 极淡顶部暖晕:静态渐变,不固定视口,零重绘开销 ---- */
   --glow: radial-gradient(
-      1100px 560px at 85% -10%,
-      color-mix(in srgb, var(--accent-2) 18%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      900px 520px at 0% 0%,
-      color-mix(in srgb, var(--accent) 12%, transparent),
-      transparent 58%
-    );
-
-  /* ---- 背景网格 ---- */
-  --grid-size: 40px;
-  --grid-line: color-mix(in srgb, var(--accent-2) 8%, transparent);
-  --grid: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-
-  /* ---- 卡片光标高光:hover 时跟随鼠标的一团光 ---- */
-  --spotlight: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 0%),
-    color-mix(in srgb, var(--accent) 16%, transparent),
-    transparent 62%
+    760px 280px at 50% 0%,
+    color-mix(in srgb, var(--accent) 6%, transparent),
+    transparent 72%
   );
+
+  /* ---- 背景网格(已停用全局铺底,保留变量防兼容报错) ---- */
+  --grid-size: 40px;
+  --grid-line: transparent;
+  --grid: none;
+  --spotlight: none;
+
+  /* ---- 动效曲线 ---- */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ---- 字号 ---- */
   --fs-xs: 0.75rem;
@@ -87,7 +65,7 @@
   --fs-lg: 1.125rem;
   --fs-xl: 1.375rem;
   --fs-2xl: 1.875rem;
-  --fs-3xl: 2.75rem;
+  --fs-3xl: 2.5rem;
 
   /* ---- 间距 ---- */
   --sp-1: 0.25rem;
@@ -102,20 +80,20 @@
   --sp-20: 5rem;
 
   /* ---- 圆角 / 阴影 ---- */
-  --radius: 14px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.4);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px -10px rgba(0, 0, 0, 0.45);
 
   /* ---- 标签芯片:统一高度,不按笔记数缩放;中英文混排也对齐 ---- */
-  --tag-h: 2rem;
+  --tag-h: 1.9rem;
   --tag-h-sm: 1.5rem;
-  --tag-px: 0.875rem;
+  --tag-px: 0.8rem;
   --tag-px-sm: 0.55rem;
   --tag-radius: 999px;
 
   /* ---- 版式 ---- */
-  --content-w: 720px;
-  --wide-w: 1160px;
+  --content-w: 760px;
+  --wide-w: 1080px;
   /* 系统字体:国内访问 Google Fonts 很慢,而且 Inter 对中文没用 */
   --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC",
     "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans CJK SC",
@@ -123,65 +101,73 @@
   --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace,
     "SF Mono", Consolas, monospace;
 
+  /* ---- 代码块专用表面色(与 Shiki github-dark 保持高对比) ---- */
+  --code-bg: #1a1916;
+  --code-bar: #22201c;
+  --code-border: #2c2924;
+  --code-text: #edeae2;
+  --code-muted: #767065;
+
   /* ---- 可读性辅助 ---- */
-  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
-  --mark: color-mix(in srgb, var(--accent) 30%, transparent);
+  --focus-ring: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);
+  --mark: color-mix(in srgb, var(--accent) 26%, transparent);
 }
 
-/* 旋转描边的角度。注册成 <angle> 才能被 keyframes 插值 */
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
+/* ---- 日间暖白纸张主题(由前台右上角按钮切换,不冲突后台 data-theme) ---- */
+html[data-paper='light'] {
+  color-scheme: light;
+  --bg-0: #faf8f4;
+  --bg-1: #ffffff;
+  --bg-2: #f3efe7;
+  --border: #e6e0d4;
+  --border-strong: #cfc5b4;
+
+  --text-0: #1c1a17;
+  --text-1: #5c564c;
+  --text-2: #8a8275;
+
+  --accent: #b45309;
+  --accent-2: #9a3412;
+  --accent-3: #b45309;
+
+  --ok: #15803d;
+  --warn: #b45309;
+  --err: #dc2626;
+
+  --glow: none;
+  --neon-glow: 0 8px 24px rgba(28, 26, 23, 0.08);
+  --shadow: 0 1px 2px rgba(28, 26, 23, 0.05), 0 8px 20px -8px rgba(28, 26, 23, 0.08);
+
+  --code-bg: #1c1a17;
+  --code-bar: #26231f;
+  --code-border: #332f29;
+  --code-text: #edeae2;
+  --code-muted: #a39c90;
 }
 
 /* ============================================================================
-   动画 —— 和 token 放一起,后台登录页才能共用同一份定义
+   轻量级合成层动画 —— 仅使用 transform / opacity,播完即止,零常驻空转
    ========================================================================== */
 
-/* 流光描边/文字:背景位置平移 */
-@keyframes flow-border {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+@keyframes b1-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@keyframes flow-text {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-/* 旋转描边:conic 渐变绕一圈 */
-@keyframes spin-border {
-  to { --angle: 360deg; }
-}
-
-/* 极光光斑漂移 */
-@keyframes aurora {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(6%, -8%) scale(1.15); }
-  66% { transform: translate(-6%, 6%) scale(0.92); }
-}
-
-/* 透视网格向前滚动,位移量必须等于一格 */
-@keyframes grid-scroll {
-  to { background-position: 0 var(--grid-size); }
-}
-
-/* 终端打字 + 光标闪烁 */
-@keyframes typing {
-  from { width: 0; }
-}
-@keyframes caret {
-  50% { border-color: transparent; }
-}
-
-/* 进入视口时上浮 */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
-/* 指示灯呼吸 */
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+  50% { opacity: 0.45; }
 }

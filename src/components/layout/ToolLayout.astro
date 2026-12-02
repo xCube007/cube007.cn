@@ -16,10 +16,10 @@ const others = tools.filter((t) => t.slug !== slug);
 
 <BaseLayout title={title} description={pageDescription ?? description}>
   <section class="page-head tool-head">
-    <a href="/tools/" class="back-link">← cd ~/tools</a>
-    <p class="eyebrow">Tool · {slug}</p>
-    <h1 class="page-title tool-title">{title}</h1>
-    <p class="page-sub">{description}</p>
+    <a href="/tools/" class="back-link">← 返回全部工具</a>
+    <div class="b1-mask"><p class="eyebrow b1-reveal" style="--d: 0ms">Tool · {slug}</p></div>
+    <div class="b1-mask"><h1 class="page-title tool-title b1-reveal" style="--d: 60ms">{title}</h1></div>
+    <div class="b1-mask"><p class="page-sub b1-reveal" style="--d: 120ms">{description}</p></div>
   </section>
   <slot />
   {
@@ -59,15 +59,18 @@ const others = tools.filter((t) => t.slug !== slug);
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
     border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--bg-1) 70%, transparent);
+    background: var(--bg-1);
     color: var(--text-1);
     font-size: var(--fs-xs);
     font-family: var(--font-mono);
-    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ease-spring);
   }
   .tool-more__list a:hover {
     border-color: var(--accent);
     color: var(--accent);
-    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 30%, transparent);
+    transform: translateY(-1px);
+  }
+  .tool-more__list a:active {
+    transform: scale(0.96);
   }
 </style>

@@ -186,27 +186,20 @@ const items = buildPalette({
     border-radius: var(--radius);
     background: var(--bg-1);
     color: var(--text-0);
-    box-shadow: var(--shadow), var(--neon-glow);
+    box-shadow: var(--shadow);
     overflow: hidden;
   }
   .cmdk[open] {
-    animation: cmdk-in 0.14s ease-out;
+    animation: cmdk-in 0.22s var(--ease-expo);
   }
   @keyframes cmdk-in {
     from {
       opacity: 0;
-      transform: translateX(-50%) translateY(-6px) scale(0.98);
+      transform: translateX(-50%) translateY(-8px) scale(0.98);
     }
   }
-  .cmdk::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: var(--flow);
-  }
   .cmdk::backdrop {
-    background: rgba(3, 4, 8, 0.78);
+    background: rgba(10, 9, 8, 0.72);
   }
   .cmdk__box {
     display: grid;
@@ -225,7 +218,6 @@ const items = buildPalette({
     font-family: var(--font-mono);
     font-weight: 700;
     color: var(--accent);
-    text-shadow: 0 0 8px var(--accent);
   }
   .cmdk__search input {
     flex: 1;

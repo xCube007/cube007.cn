@@ -25,25 +25,29 @@ const { tag, notes } = Astro.props;
 ---
 
 <BaseLayout title={`#${tag}`} description={`标签「${tag}」下的所有笔记。`}>
-  <section class="page-head">
-    <a href="/tags/" class="back-link">← cd ~/tags</a>
-    <p class="eyebrow">Tag</p>
-    <h1 class="page-title title"><span class="flow-text">#{tag}</span></h1>
-    <p class="page-sub">{notes.length} 篇笔记</p>
-  </section>
+  <div class="tag-page">
+    <section class="page-head">
+      <a href="/tags/" class="back-link">← 返回全部标签</a>
+      <div class="b1-mask"><p class="eyebrow b1-reveal" style="--d: 0ms">Tag</p></div>
+      <div class="b1-mask"><h1 class="page-title title b1-reveal" style="--d: 60ms">#{tag}</h1></div>
+      <div class="b1-mask"><p class="page-sub b1-reveal" style="--d: 120ms">{notes.length} 篇笔记</p></div>
+    </section>
 
-  <div class="list">
-    {notes.map((note) => <NoteCard note={note} />)}
+    <div class="b1-list">
+      {notes.map((note, i) => <NoteCard note={note} index={i} />)}
+    </div>
   </div>
 </BaseLayout>
 
 <style>
-  .title { font-family: var(--font-mono); }
-  .list {
-    max-width: 52rem;
-    margin: 0 calc(-1 * var(--sp-5));
+  .tag-page {
+    max-width: var(--content-w);
+    margin: 0 auto;
   }
-  @media (max-width: 680px) {
-    .list { margin: 0 calc(-1 * var(--sp-4)); }
+  .title { font-family: var(--font-mono); }
+  @media (hover: hover) {
+    .b1-list:hover :global(.note-row:not(:hover)) {
+      opacity: 0.45;
+    }
   }
 </style>

@@ -90,7 +90,7 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
   <div class="read-progress" id="read-progress" hidden></div>
   <article class:list={['note', hasToc && 'note--toc']}>
     <header class="note__head">
-      <a href="/" class="back-link">← cd ~/notes</a>
+      <a href="/" class="back-link">← 返回笔记列表</a>
       {
         draft && (
           <p class="note__draft-banner" role="status">
@@ -98,10 +98,10 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
           </p>
         )
       }
-      {tags.length > 0 && <p class="eyebrow">{tags.join(' / ')}</p>}
-      <h1 class="note__title">{title}</h1>
-      {description && <p class="note__lead">{description}</p>}
-      <div class="note__meta">
+      {tags.length > 0 && <div class="b1-mask"><p class="eyebrow b1-reveal" style="--d: 0ms">{tags.join(' / ')}</p></div>}
+      <div class="b1-mask"><h1 class="note__title b1-reveal" style="--d: 55ms">{title}</h1></div>
+      {description && <div class="b1-mask"><p class="note__lead b1-reveal" style="--d: 110ms">{description}</p></div>}
+      <div class="note__meta b1-reveal" style="--d: 150ms">
         <time datetime={date.toISOString()}>{dateStr}</time>
         <span class="note__sep">/</span>
         <span>{minutes} 分钟阅读</span>
@@ -151,7 +151,7 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
               </div>
               <div class="note__related-grid">
                 {related.map((r) => (
-                  <a class="neon-card related-card" href={`/notes/${r.id}/`} data-spotlight>
+                  <a class="neon-card related-card" href={`/notes/${r.id}/`}>
                     <div class="related-card__shared">
                       {r.sharedTags.map((t) => `#${t}`).join(' · ')}
                     </div>
@@ -166,7 +166,7 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
         <nav class="note__pager" aria-label="相邻笔记">
           {
             prev ? (
-              <a class="neon-card pager__item" href={`/notes/${prev.id}/`} data-spotlight>
+              <a class="neon-card pager__item" href={`/notes/${prev.id}/`}>
                 <span class="pager__label">← 上一篇</span>
                 <span class="pager__title">{prev.title}</span>
               </a>
@@ -179,7 +179,6 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
               <a
                 class="neon-card pager__item pager__item--next"
                 href={`/notes/${next.id}/`}
-                data-spotlight
               >
                 <span class="pager__label">下一篇 →</span>
                 <span class="pager__title">{next.title}</span>
@@ -265,9 +264,8 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
     left: 0;
     right: 0;
     z-index: 20;
-    height: 3px;
-    background: var(--flow);
-    box-shadow: 0 0 12px var(--accent), 0 0 4px var(--accent-3);
+    height: 2px;
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: left center;
     pointer-events: none;
@@ -281,41 +279,13 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
     max-width: calc(var(--content-w) + 220px + var(--sp-12));
   }
 
-  /* ---- 标题区:背后一团小极光 ---- */
+  /* ---- 标题区:书刊干净分割线 ---- */
   .note__head {
     position: relative;
-    isolation: isolate;
     max-width: var(--content-w);
     margin-bottom: var(--sp-8);
-    padding-bottom: var(--sp-5);
+    padding-bottom: var(--sp-6);
     border-bottom: 1px solid var(--border);
-  }
-  .note__head::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: -8rem;
-    left: -12rem;
-    width: 36rem;
-    height: 22rem;
-    border-radius: 50%;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--accent-2) 22%, transparent),
-      transparent
-    );
-    filter: blur(30px);
-    pointer-events: none;
-  }
-  .note__head::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-    width: 8rem;
-    height: 1px;
-    background: var(--flow);
-    box-shadow: 0 0 10px var(--accent);
   }
   .note__draft-banner {
     display: inline-flex;
@@ -359,12 +329,14 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
     padding: 0.15rem 0.6rem;
     border-radius: 999px;
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ease-spring);
   }
   .note__copy:hover {
     border-color: var(--accent);
     color: var(--accent);
-    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .note__copy:active {
+    transform: scale(0.96);
   }
   .note__tags {
     list-style: none;
@@ -424,23 +396,24 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
     content: '';
     position: absolute;
     left: calc(-1 * var(--sp-4) - 1px);
-    top: 0.2rem;
-    bottom: 0.2rem;
+    top: 0.25rem;
+    bottom: 0.25rem;
     width: 2px;
     border-radius: 2px;
     background: var(--accent);
-    box-shadow: 0 0 10px var(--accent);
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.22s var(--ease-expo);
   }
   .note__toc a:hover {
     color: var(--text-0);
   }
   .note__toc a.is-active {
     color: var(--accent);
+    font-weight: 500;
   }
   .note__toc a.is-active::before {
-    opacity: 1;
+    transform: scaleY(1);
   }
 
   /* 正文排版在 src/styles/prose.css —— 与后台预览面板共用 */
@@ -522,10 +495,6 @@ const minutes = estimateReadingMinutes([title, description ?? '', body].join('\n
   }
 
   @media (max-width: 600px) {
-    .note__head::before {
-      left: -6rem;
-      width: 24rem;
-    }
     .note__pager { grid-template-columns: 1fr; }
     .pager__item--next { text-align: left; }
   }

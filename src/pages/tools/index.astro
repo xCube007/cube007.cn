@@ -5,15 +5,19 @@ import { tools, toolsSummary } from '../../lib/tools/registry';
 
 <BaseLayout title="工具" description="Cube007 的开发小工具集合。">
   <section class="page-head">
-    <p class="eyebrow">Dev Tools · {tools.length} modules</p>
-    <h1 class="page-title"><span class="flow-text">开发小工具</span></h1>
-    <p class="page-sub">纯前端、零上传、打开即用。{toolsSummary()}。</p>
+    <div class="b1-mask"><p class="eyebrow b1-reveal" style="--d: 0ms">Dev Tools · {tools.length} modules</p></div>
+    <div class="b1-mask"><h1 class="page-title b1-reveal" style="--d: 60ms">开发小工具</h1></div>
+    <div class="b1-mask"><p class="page-sub b1-reveal" style="--d: 120ms">纯前端、零上传、打开即用。{toolsSummary()}。</p></div>
   </section>
 
   <div class="bento">
     {
       tools.map((t, i) => (
-        <a href={`/tools/${t.slug}/`} class="neon-card tool-card reveal" data-spotlight data-tilt>
+        <a
+          href={`/tools/${t.slug}/`}
+          class="neon-card tool-card b1-reveal"
+          style={`--d: ${160 + i * 35}ms`}
+        >
           <span class="tool-card__kicker">{String(i + 1).padStart(2, '0')} / {t.short}</span>
           <h2 class="tool-card__name">{t.name}</h2>
           <p class="tool-card__desc">{t.desc}</p>
@@ -39,6 +43,7 @@ import { tools, toolsSummary } from '../../lib/tools/registry';
     display: flex;
     flex-direction: column;
     padding: var(--sp-5);
+    overflow: hidden;
   }
   .tool-card:first-child {
     grid-column: span 2;
@@ -73,21 +78,18 @@ import { tools, toolsSummary } from '../../lib/tools/registry';
     color: var(--text-2);
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
-    transition: color 0.2s ease, transform 0.2s ease;
+    transition: color 0.2s ease, transform 0.25s var(--ease-expo);
   }
   .tool-card:hover .tool-card__go {
     color: var(--accent);
     transform: translateX(4px);
   }
 
-  /*
-    背景里一个镂空大字标,hover 时描边亮起。
-    外层负责裁剪 —— 卡片自己不能 overflow:hidden,否则会把 1px 的旋转描边裁掉。
-  */
+  /* 静谧印刷水印:低对比度暖灰字标,不再使用霓虹描边 */
   .tool-card__glyph {
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
@@ -96,23 +98,30 @@ import { tools, toolsSummary } from '../../lib/tools/registry';
     pointer-events: none;
   }
   .tool-card__glyph span {
-    transform: translate(0.05em, 0.22em);
+    transform: translate(0.06em, 0.22em);
     font-family: var(--font-mono);
-    font-size: 3.5rem;
+    font-size: 3.2rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.04em;
     white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--border-strong);
-    transition: -webkit-text-stroke-color 0.3s ease, transform 0.3s ease;
+    color: var(--bg-2);
+    opacity: 0.8;
+    transition: color 0.25s ease, transform 0.3s var(--ease-expo);
   }
   .tool-card:first-child .tool-card__glyph span {
-    font-size: 11rem;
+    font-size: 9.5rem;
   }
   .tool-card:hover .tool-card__glyph span {
-    -webkit-text-stroke-color: color-mix(in srgb, var(--accent) 60%, transparent);
-    transform: translate(0.05em, 0.15em);
+    color: color-mix(in srgb, var(--accent) 12%, var(--bg-2));
+    transform: translate(0.04em, 0.16em);
+  }
+  .tool-card__kicker,
+  .tool-card__name,
+  .tool-card__desc,
+  .tool-card__go {
+    position: relative;
+    z-index: 1;
   }
 
   @media (max-width: 900px) {
@@ -127,7 +136,7 @@ import { tools, toolsSummary } from '../../lib/tools/registry';
       font-size: var(--fs-2xl);
     }
     .tool-card:first-child .tool-card__glyph span {
-      font-size: 7rem;
+      font-size: 6.5rem;
     }
   }
 
