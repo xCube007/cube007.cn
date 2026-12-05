@@ -37,13 +37,13 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={desc} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#131210" />
+    <meta name="theme-color" content="#0a0a0c" />
     <script is:inline>
       try {
         if (localStorage.getItem('cube007-paper') === 'light') {
           document.documentElement.dataset.paper = 'light';
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', '#faf8f4');
+          if (m) m.setAttribute('content', '#fafafa');
         }
       } catch {}
     </script>
@@ -74,8 +74,28 @@ const navItems = [
         <header class="site-header">
           <div class="site-header__inner">
             <a href="/" class="brand" aria-label={`${siteName} 首页`}>
-              <span class="brand__mark" aria-hidden="true">C7</span>
-              <span class="brand__name">{siteName}</span>
+              <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M4.2 9.2Q9.8 13.3 14.3 16Q9.8 18.7 4.2 22.8Q6.8 16 4.2 9.2Z"
+                    fill="var(--accent)"
+                  />
+                  <path
+                    d="M27.8 9.2Q22.2 13.3 17.7 16Q22.2 18.7 27.8 22.8Q25.2 16 27.8 9.2Z"
+                    stroke="var(--accent)"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M16 10.8L17.15 14.85L21.2 16L17.15 17.15L16 21.2L14.85 17.15L10.8 16L14.85 14.85Z"
+                    fill="var(--text-0)"
+                  />
+                </svg>
+              </span>
+              <span class="brand__text">
+                <span class="brand__name">{siteName}</span>
+                <span class="brand__sub">NOTEBOOK &amp; LAB</span>
+              </span>
             </a>
             <button
               type="button"
@@ -198,26 +218,36 @@ const navItems = [
       .brand__mark {
         display: grid;
         place-items: center;
-        width: 28px;
-        height: 28px;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border-strong);
-        background: var(--bg-2);
-        font-family: var(--font-mono);
-        font-size: var(--fs-xs);
-        font-weight: 700;
-        color: var(--accent);
-        transition: border-color 0.18s ease, transform 0.2s var(--ease-spring);
+        width: 30px;
+        height: 30px;
+        transition: transform 0.25s var(--ease-spring);
+      }
+      .brand__mark svg {
+        width: 100%;
+        height: 100%;
+        display: block;
       }
       .brand:hover .brand__mark {
-        border-color: var(--accent);
-        transform: translateY(-1px);
+        transform: translateY(-1px) scale(1.04);
+      }
+      .brand__text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
       }
       .brand__name {
-        font-family: var(--font-mono);
-        font-size: var(--fs-base);
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
         font-weight: 700;
+        line-height: 1.1;
         letter-spacing: -0.02em;
+      }
+      .brand__sub {
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        line-height: 1;
+        letter-spacing: 0.1em;
+        color: var(--text-2);
       }
 
       .nav-toggle {
@@ -483,13 +513,13 @@ const navItems = [
         const isLight = document.documentElement.dataset.paper === 'light';
         if (isLight) {
           delete document.documentElement.dataset.paper;
-          metaTheme?.setAttribute('content', '#131210');
+          metaTheme?.setAttribute('content', '#0a0a0c');
           try {
             localStorage.setItem('cube007-paper', 'dark');
           } catch {}
         } else {
           document.documentElement.dataset.paper = 'light';
-          metaTheme?.setAttribute('content', '#faf8f4');
+          metaTheme?.setAttribute('content', '#fafafa');
           try {
             localStorage.setItem('cube007-paper', 'light');
           } catch {}

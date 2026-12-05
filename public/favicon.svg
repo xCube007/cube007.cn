@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#131210"/>
-  <rect x="3" y="3" width="26" height="26" rx="5" fill="none" stroke="#443e35" stroke-width="1.5"/>
-  <text x="16" y="20.5" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#e0a458">C7</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="7" fill="#0a0a0c"/>
+  <path d="M5.5 10.2Q10.6 13.7 14.5 16Q10.6 18.3 5.5 21.8Q7.7 16 5.5 10.2Z" fill="#e4c37a"/>
+  <path d="M26.5 10.2Q21.4 13.7 17.5 16Q21.4 18.3 26.5 21.8Q24.3 16 26.5 10.2Z" stroke="#e4c37a" stroke-width="1.65" stroke-linejoin="round"/>
+  <path d="M16 11.4L17 15L20.6 16L17 17L16 20.6L15 17L11.4 16L15 15Z" fill="#f4f4f6"/>
 </svg>

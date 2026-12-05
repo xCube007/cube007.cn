@@ -33,7 +33,13 @@ const delayMs = 200 + Math.min(index, 8) * 40;
     <div class="note-row__meta">
       <time datetime={date.toISOString()}>{dateStr}</time>
       <span class="note-row__dot" aria-hidden="true">·</span>
-      <span>{format === 'slides' ? '幻灯片' : `${minutes} 分钟阅读`}</span>
+      {
+        format === 'slides' ? (
+          <span class="note-row__slides">SLIDES · 幻灯片</span>
+        ) : (
+          <span>{minutes} 分钟阅读</span>
+        )
+      }
       {
         tags.length > 0 && (
           <>
@@ -124,6 +130,15 @@ const delayMs = 200 + Math.min(index, 8) * 40;
   .note-row__tags {
     color: var(--accent);
   }
+  .note-row__slides {
+    padding: 0.05rem 0.42rem;
+    border-radius: 4px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 11%, transparent);
+    color: var(--accent);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
 
   .note-row__read {
     color: var(--accent);
@@ -149,9 +164,10 @@ const delayMs = 200 + Math.min(index, 8) * 40;
     align-items: center;
     gap: var(--sp-2);
     margin-bottom: var(--sp-2);
-    font-size: var(--fs-lg);
-    font-weight: 600;
-    line-height: 1.4;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.42;
     letter-spacing: -0.015em;
   }
 

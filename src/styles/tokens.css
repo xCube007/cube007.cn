@@ -10,40 +10,40 @@
    ========================================================================== */
 
 :root {
-  /* ---- 色板:Warm Editorial 暖调深炭基底 ---- */
-  --bg-0: #131210;          /* 最底层背景 */
-  --bg-1: #1a1916;          /* 卡片/分块背景 */
-  --bg-2: #22201c;          /* 输入框/代码块顶栏背景 */
-  --border: #2c2924;        /* 描边 */
-  --border-strong: #443e35; /* hover / 强调描边 */
+  /* ---- 色板:Obsidian Editorial 墨黑曜石基底 ---- */
+  --bg-0: #0a0a0c;          /* 最底层背景 */
+  --bg-1: #121216;          /* 卡片/分块背景 */
+  --bg-2: #1a1a20;          /* 输入框/代码块顶栏背景 */
+  --border: #23232a;        /* 描边 */
+  --border-strong: #363642; /* hover / 强调描边 */
 
   /* ---- 文字色阶 ---- */
-  --text-0: #edeae2;        /* 主文字,柔和暖白 */
-  --text-1: #aba598;        /* 次级文字 */
-  --text-2: #767065;        /* 弱化文字/占位 */
+  --text-0: #f4f4f6;        /* 主文字,纯净柔白 */
+  --text-1: #a1a1aa;        /* 次级文字 */
+  --text-2: #71717a;        /* 弱化文字/占位 */
 
-  /* ---- 强调色:克制暖金 + 赤陶 ---- */
-  --accent: #e0a458;        /* 琥珀金,主强调色 */
-  --accent-2: #c98a63;      /* 赤陶棕,次级标识/键值 */
-  --accent-3: #d9b97e;      /* 浅香槟金,辅助高亮 */
+  /* ---- 强调色:克制香槟金 + 铂金银 ---- */
+  --accent: #e4c37a;        /* 香槟金,主强调色 */
+  --accent-2: #c4a462;      /* 哑光金,次级标识/键值 */
+  --accent-3: #e4e4e7;      /* 钛银白,辅助高亮 */
 
   /* ---- 状态色 ---- */
-  --ok: #7ec868;
-  --warn: #e5b84b;
-  --err: #e06c65;
+  --ok: #4ade80;
+  --warn: #facc15;
+  --err: #f87171;
 
   /* ---- 文本对比高亮(左/右两色,无新旧语义) ---- */
   --diff-left: color-mix(in srgb, var(--err) 28%, transparent);
   --diff-right: color-mix(in srgb, var(--ok) 25%, transparent);
 
-  /* ---- 保留兼容 token 名,改用克制暖金 ---- */
+  /* ---- 保留兼容 token 名,改用克制香槟金 ---- */
   --flow: linear-gradient(110deg, var(--text-0) 0%, var(--accent) 60%, var(--accent-2) 100%);
   --flow-conic: conic-gradient(from 0deg, var(--border-strong), var(--accent), var(--border-strong));
-  --neon-glow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --neon-glow: 0 12px 32px rgba(0, 0, 0, 0.45);
 
-  /* ---- 极淡顶部暖晕:静态渐变,不固定视口,零重绘开销 ---- */
+  /* ---- 极淡顶部微晕:静态渐变,不固定视口,零重绘开销 ---- */
   --glow: radial-gradient(
-    760px 280px at 50% 0%,
+    780px 260px at 50% 0%,
     color-mix(in srgb, var(--accent) 6%, transparent),
     transparent 72%
   );
@@ -82,7 +82,8 @@
   /* ---- 圆角 / 阴影 ---- */
   --radius: 10px;
   --radius-sm: 6px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px -10px rgba(0, 0, 0, 0.45);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(0, 0, 0, 0.55);
 
   /* ---- 标签芯片:统一高度,不按笔记数缩放;中英文混排也对齐 ---- */
   --tag-h: 1.9rem;
@@ -98,51 +99,54 @@
   --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC",
     "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans CJK SC",
     sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    "STSong", Georgia, Cambria, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace,
     "SF Mono", Consolas, monospace;
 
   /* ---- 代码块专用表面色(与 Shiki github-dark 保持高对比) ---- */
-  --code-bg: #1a1916;
-  --code-bar: #22201c;
-  --code-border: #2c2924;
-  --code-text: #edeae2;
-  --code-muted: #767065;
+  --code-bg: #121216;
+  --code-bar: #1a1a20;
+  --code-border: #23232a;
+  --code-text: #f4f4f6;
+  --code-muted: #71717a;
 
   /* ---- 可读性辅助 ---- */
   --focus-ring: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);
   --mark: color-mix(in srgb, var(--accent) 26%, transparent);
 }
 
-/* ---- 日间暖白纸张主题(由前台右上角按钮切换,不冲突后台 data-theme) ---- */
+/* ---- 日间白纸主题(由前台右上角按钮切换,不冲突后台 data-theme) ---- */
 html[data-paper='light'] {
   color-scheme: light;
-  --bg-0: #faf8f4;
+  --bg-0: #fafafa;
   --bg-1: #ffffff;
-  --bg-2: #f3efe7;
-  --border: #e6e0d4;
-  --border-strong: #cfc5b4;
+  --bg-2: #f1f1f4;
+  --border: #e4e4e7;
+  --border-strong: #c4c4cc;
 
-  --text-0: #1c1a17;
-  --text-1: #5c564c;
-  --text-2: #8a8275;
+  --text-0: #09090b;
+  --text-1: #52525b;
+  --text-2: #71717a;
 
-  --accent: #b45309;
-  --accent-2: #9a3412;
-  --accent-3: #b45309;
+  --accent: #9a6b1b;
+  --accent-2: #71717a;
+  --accent-3: #18181b;
 
   --ok: #15803d;
   --warn: #b45309;
   --err: #dc2626;
 
   --glow: none;
-  --neon-glow: 0 8px 24px rgba(28, 26, 23, 0.08);
-  --shadow: 0 1px 2px rgba(28, 26, 23, 0.05), 0 8px 20px -8px rgba(28, 26, 23, 0.08);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --neon-glow: 0 8px 24px rgba(9, 9, 11, 0.08);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(9, 9, 11, 0.06), 0 10px 24px -8px rgba(9, 9, 11, 0.08);
 
-  --code-bg: #1c1a17;
-  --code-bar: #26231f;
-  --code-border: #332f29;
-  --code-text: #edeae2;
-  --code-muted: #a39c90;
+  --code-bg: #121216;
+  --code-bar: #1a1a20;
+  --code-border: #23232a;
+  --code-text: #f4f4f6;
+  --code-muted: #a1a1aa;
 }
 
 /* ============================================================================

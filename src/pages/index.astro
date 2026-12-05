@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import NoteCard from '../components/notes/NoteCard.astro';
+import TagChip from '../components/notes/TagChip.astro';
 import { getVisibleNotes } from '../lib/notes';
 import { tools } from '../lib/tools/registry';
 
@@ -14,28 +15,26 @@ for (const note of notes) {
 }
 const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
 const filterTags = tags.slice(0, 6).map(([tag]) => tag);
+const yearNow = new Date().getFullYear();
 ---
 
 <BaseLayout>
   <div class="editorial">
     <section class="intro">
-      <div class="b1-mask">
-        <p class="eyebrow b1-reveal" style="--d: 0ms">Personal Notebook &amp; Workbench</p>
+      <div class="intro__top b1-reveal" style="--d: 0ms">
+        <p class="eyebrow">Issue {yearNow} · Backend, AI &amp; Workbench</p>
+        <span class="intro__stats">{notes.length} 篇笔记 · {tools.length} 个本地工具</span>
       </div>
+
       <div class="b1-mask">
         <h1 class="intro__title b1-reveal" style="--d: 65ms">
-          写给自己的后端、AI 工程笔记，以及手边常用的小工具。
+          写给自己的后端、AI 工程笔记，<span class="intro__italic">以及手边常用的小工具。</span>
         </h1>
-      </div>
-      <div class="b1-mask">
-        <p class="intro__sub b1-reveal" style="--d: 130ms">
-          纯静态生成，没有弹窗与噪音。共收录 {notes.length} 篇笔记与 {tools.length} 个纯前端工具。
-        </p>
       </div>
 
       {
         filterTags.length > 0 && (
-          <div class="intro__filters b1-reveal" style="--d: 185ms" role="group" aria-label="按标签筛选笔记">
+          <div class="intro__filters b1-reveal" style="--d: 140ms" role="group" aria-label="按标签筛选笔记">
             <button type="button" class="filter-pill is-active" data-filter="all">
               全部
             </button>
@@ -50,40 +49,65 @@ const filterTags = tags.slice(0, 6).map(([tag]) => tag);
           </div>
         )
       }
+      <span class="intro__cross" aria-hidden="true">+</span>
     </section>
 
-    <section class="archive" id="feed">
-      <div class="archive__head">
-        <h2 class="section-title">最新笔记 · 按发布时间倒序</h2>
-        <span class="archive__count" id="archive-count">{notes.length} 篇</span>
-      </div>
-      {
-        notes.length === 0 ? (
-          <p class="empty">还没有笔记，稍后再来。</p>
-        ) : (
-          <div class="b1-list" id="notes-list">
-            {notes.map((note, i) => <NoteCard note={note} index={i} />)}
-          </div>
-        )
-      }
-    </section>
-
-    <section class="shelf" aria-label="开发工具架">
-      <div class="section-head">
-        <h2 class="section-title">开发工具架（纯本地运行）</h2>
-        <a class="section-link" href="/tools/">全部 {tools.length} 个 →</a>
-      </div>
-      <div class="shelf__grid">
+    <div class="broadsheet">
+      <section class="archive" id="feed">
+        <div class="archive__head">
+          <h2 class="section-title">最新笔记 · 按发布时间倒序</h2>
+          <span class="archive__count" id="archive-count">{notes.length} 篇</span>
+        </div>
         {
-          tools.map((t) => (
-            <a href={`/tools/${t.slug}/`} class="b1-tool">
-              <span class="b1-tool__name">{t.name}</span>
-              <span class="b1-tool__short">{t.short}</span>
-            </a>
-          ))
+          notes.length === 0 ? (
+            <p class="empty">还没有笔记，稍后再来。</p>
+          ) : (
+            <div class="b1-list" id="notes-list">
+              {notes.map((note, i) => <NoteCard note={note} index={i} />)}
+            </div>
+          )
         }
-      </div>
-    </section>
+      </section>
+
+      <aside class="sidebar" aria-label="标签索引与开发工具">
+        {
+          tags.length > 0 && (
+            <section class="side-panel">
+              <div class="section-head">
+                <h2 class="section-title">主题索引</h2>
+                <a class="section-link" href="/tags/">全部 {tags.length} →</a>
+              </div>
+              <div class="side-tags">
+                {tags.slice(0, 10).map(([tag, count]) => (
+                  <TagChip name={tag} href={`/tags/${tag}/`} count={count} size="sm" />
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <section class="side-panel" aria-label="开发工具架">
+          <div class="section-head">
+            <h2 class="section-title">手边工具架（纯本地）</h2>
+            <a class="section-link" href="/tools/">全部 {tools.length} →</a>
+          </div>
+          <div class="shelf__list">
+            {
+              tools.map((t) => (
+                <a href={`/tools/${t.slug}/`} class="b1-tool">
+                  <span class="b1-tool__name">{t.name}</span>
+                  <span class="b1-tool__short">{t.short}</span>
+                </a>
+              ))
+            }
+          </div>
+        </section>
+
+        <p class="side-tip">
+          任意页面按 <kbd>/</kbd> 或 <kbd>⌘</kbd>+<kbd>K</kbd> 呼出快捷检索。
+        </p>
+      </aside>
+    </div>
   </div>
 </BaseLayout>
 
@@ -112,28 +136,56 @@ const filterTags = tags.slice(0, 6).map(([tag]) => tag);
 
 <style>
   .editorial {
-    max-width: var(--content-w);
-    margin: 0 auto;
     display: grid;
-    gap: var(--sp-10);
+    gap: var(--sp-8);
   }
 
-  /* ---------------- 导语 ---------------- */
+  /* ---------------- 刊头 ---------------- */
   .intro {
-    padding-bottom: var(--sp-8);
+    position: relative;
+    padding-bottom: var(--sp-6);
     border-bottom: 1px solid var(--border);
   }
-  .intro__title {
-    font-size: clamp(1.65rem, 3.6vw, 2.25rem);
-    line-height: 1.28;
-    letter-spacing: -0.03em;
+  .intro__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
     margin-bottom: var(--sp-3);
   }
-  .intro__sub {
-    color: var(--text-1);
-    font-size: var(--fs-base);
-    line-height: 1.75;
+  .intro__top .eyebrow {
+    margin-bottom: 0;
+  }
+  .intro__stats {
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .intro__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    max-width: 48rem;
     margin-bottom: var(--sp-5);
+  }
+  .intro__italic {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .intro__cross {
+    position: absolute;
+    right: 0;
+    bottom: -0.65rem;
+    padding-left: 0.35rem;
+    background: var(--bg-0);
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    line-height: 1;
+    user-select: none;
   }
 
   .intro__filters {
@@ -180,15 +232,25 @@ const filterTags = tags.slice(0, 6).map(([tag]) => tag);
     color: var(--accent);
   }
 
+  /* ---------------- 宽版主副双栏 ---------------- */
+  .broadsheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: var(--sp-10);
+    align-items: start;
+  }
+
   /* ---------------- 笔记流 + B1 同级退暗 ---------------- */
   .archive {
+    min-width: 0;
     scroll-margin-top: 5rem;
   }
   .archive__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: var(--sp-2);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--border-strong);
   }
   .archive__count {
     color: var(--text-2);
@@ -204,41 +266,55 @@ const filterTags = tags.slice(0, 6).map(([tag]) => tag);
     }
   }
 
-  /* ---------------- 底部静谧工具架 ---------------- */
-  .shelf {
-    padding: var(--sp-5);
+  /* ---------------- 右侧粘性侧栏 ---------------- */
+  .sidebar {
+    position: sticky;
+    top: 5.25rem;
+    display: grid;
+    gap: var(--sp-5);
+  }
+  .side-panel {
+    padding: var(--sp-4);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--bg-1);
+    box-shadow: var(--bevel);
   }
-  .shelf__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .side-panel .section-head {
+    margin-bottom: var(--sp-3);
+  }
+  .side-tags {
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--sp-2);
+  }
+  .shelf__list {
+    display: grid;
+    gap: 0.4rem;
   }
   .b1-tool {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-2);
-    padding: 0.65rem 0.85rem;
+    padding: 0.55rem 0.78rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
     background: var(--bg-2);
     color: var(--text-0);
     font-size: var(--fs-xs);
     transition:
-      transform 0.26s var(--ease-expo),
+      transform 0.24s var(--ease-expo),
       border-color 0.2s ease,
       background-color 0.2s ease;
   }
   .b1-tool:hover {
     color: var(--text-0);
     border-color: var(--border-strong);
-    transform: translateY(-2px);
+    transform: translateX(3px);
   }
   .b1-tool:active {
-    transform: scale(0.97);
+    transform: scale(0.98);
   }
   .b1-tool__name {
     font-weight: 500;
@@ -247,12 +323,17 @@ const filterTags = tags.slice(0, 6).map(([tag]) => tag);
     text-overflow: ellipsis;
   }
   .b1-tool__short {
-    color: var(--text-2);
+    color: var(--accent);
     font-family: var(--font-mono);
     flex-shrink: 0;
   }
-  .b1-tool:hover .b1-tool__short {
-    color: var(--accent);
+
+  .side-tip {
+    padding: 0 var(--sp-1);
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    line-height: 1.6;
   }
 
   .empty {
@@ -260,22 +341,35 @@ const filterTags = tags.slice(0, 6).map(([tag]) => tag);
     padding: var(--sp-6) 0;
   }
 
+  @media (max-width: 920px) {
+    .broadsheet {
+      grid-template-columns: 1fr;
+      gap: var(--sp-8);
+    }
+    .sidebar {
+      position: static;
+    }
+    .shelf__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 680px) {
     .editorial {
-      gap: var(--sp-8);
+      gap: var(--sp-6);
+    }
+    .intro__cross {
+      display: none;
     }
     .filter-more {
       margin-left: 0;
       width: 100%;
       padding-top: var(--sp-1);
     }
-    .shelf__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
-  @media (max-width: 440px) {
-    .shelf__grid {
+  @media (max-width: 480px) {
+    .shelf__list {
       grid-template-columns: 1fr;
     }
   }

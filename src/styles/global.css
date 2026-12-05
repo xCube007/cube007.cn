@@ -27,8 +27,11 @@ html {
 
 body {
   background-color: var(--bg-0);
-  background-image: var(--glow);
-  background-repeat: no-repeat;
+  background-image:
+    var(--glow),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat;
+  background-size: auto, 160px 160px;
   color: var(--text-0);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -155,13 +158,13 @@ pre {
 .btn--primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: #131210;
+  color: #0a0a0c;
 }
 html[data-paper='light'] .btn--primary {
   color: #ffffff;
 }
 .btn--primary:hover {
-  color: #131210;
+  color: #0a0a0c;
   filter: brightness(1.06);
 }
 html[data-paper='light'] .btn--primary:hover {
@@ -218,8 +221,9 @@ html[data-paper='light'] .btn--primary:hover {
   background: currentColor;
 }
 .page-title {
+  font-family: var(--font-serif);
   font-size: clamp(2rem, 4.5vw, var(--fs-3xl));
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin-bottom: var(--sp-3);
 }
 .page-sub {
@@ -275,6 +279,7 @@ html[data-paper='light'] .btn--primary:hover {
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--bg-1);
+  box-shadow: var(--bevel);
   color: var(--text-0);
   transition:
     border-color 0.2s ease,
