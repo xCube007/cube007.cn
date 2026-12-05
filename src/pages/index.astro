@@ -21,20 +21,15 @@ const yearNow = new Date().getFullYear();
 <BaseLayout>
   <div class="editorial">
     <section class="intro">
+      <h1 class="sr-only">Cube007 笔记与开发工具</h1>
       <div class="intro__top b1-reveal" style="--d: 0ms">
         <p class="eyebrow">Issue {yearNow} · Backend, AI &amp; Workbench</p>
         <span class="intro__stats">{notes.length} 篇笔记 · {tools.length} 个本地工具</span>
       </div>
 
-      <div class="b1-mask">
-        <h1 class="intro__title b1-reveal" style="--d: 65ms">
-          写给自己的后端、AI 工程笔记，<span class="intro__italic">以及手边常用的小工具。</span>
-        </h1>
-      </div>
-
       {
         filterTags.length > 0 && (
-          <div class="intro__filters b1-reveal" style="--d: 140ms" role="group" aria-label="按标签筛选笔记">
+          <div class="intro__filters b1-reveal" style="--d: 60ms" role="group" aria-label="按标签筛选笔记">
             <button type="button" class="filter-pill is-active" data-filter="all">
               全部
             </button>
@@ -137,13 +132,13 @@ const yearNow = new Date().getFullYear();
 <style>
   .editorial {
     display: grid;
-    gap: var(--sp-8);
+    gap: var(--sp-6);
   }
 
   /* ---------------- 刊头 ---------------- */
   .intro {
     position: relative;
-    padding-bottom: var(--sp-6);
+    padding-bottom: var(--sp-5);
     border-bottom: 1px solid var(--border);
   }
   .intro__top {
@@ -152,7 +147,7 @@ const yearNow = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-2);
-    margin-bottom: var(--sp-3);
+    margin-bottom: var(--sp-4);
   }
   .intro__top .eyebrow {
     margin-bottom: 0;
@@ -162,18 +157,6 @@ const yearNow = new Date().getFullYear();
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
     font-variant-numeric: tabular-nums;
-  }
-  .intro__title {
-    font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 3.6vw, 2.45rem);
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    max-width: 48rem;
-    margin-bottom: var(--sp-5);
-  }
-  .intro__italic {
-    color: var(--accent);
-    font-style: italic;
   }
   .intro__cross {
     position: absolute;
